@@ -1,0 +1,120 @@
+:root {
+    --bg: linear-gradient(135deg, #667eea, #764ba2);
+    --card: #ffffff;
+    --text: #222;
+    --table-head: #f3f3f3;
+    --btn: #667eea;
+}
+
+body.dark {
+    --bg: linear-gradient(135deg, #141e30, #243b55);
+    --card: #1f1f1f;
+    --text: #f1f1f1;
+    --table-head: #2e2e2e;
+    --btn: #4c6ef5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.5s;
+}
+
+.container {
+    background: var(--card);
+    color: var(--text);
+    width: 550px;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    animation: fadeIn 1s ease;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.theme-btn {
+    border: none;
+    background: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.card {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.card input {
+    flex: 1;
+    min-width: 100px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.card button {
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: none;
+    background: var(--btn);
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.3s;
+}
+
+.card button:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: var(--table-head);
+    padding: 10px;
+}
+
+td {
+    padding: 10px;
+    text-align: center;
+}
+
+tr {
+    animation: slideUp 0.4s ease;
+}
+
+.delete {
+    background: #ff4d4d;
+}
+
+.delete:hover {
+    background: #e60000;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
